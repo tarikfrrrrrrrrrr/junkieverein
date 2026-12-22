@@ -10,7 +10,7 @@ for path in glob.glob("stats/*.json"):
         "name": names.get(uuid, uuid[:8]),
         "playtime": custom.get("minecraft:play_time", 0) / 72000,
         "deaths": custom.get("minecraft:deaths", 0),
-        "mobKills": custom.get("minecraft:mob_kills", 0),
+        "playerKills": custom.get("minecraft:player_kills", 0),
         "blocksMined": sum(stats.get("minecraft:mined", {}).values()),
     })
 

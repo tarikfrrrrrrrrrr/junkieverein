@@ -447,8 +447,8 @@
                     <button onclick="setStatsCategory('deaths')" id="stat-tab-deaths" class="stat-tab px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all cursor-pointer">
                         💀 Deaths
                     </button>
-                    <button onclick="setStatsCategory('mobKills')" id="stat-tab-mobKills" class="stat-tab px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all cursor-pointer">
-                        ⚔️ Mob Kills
+                    <button onclick="setStatsCategory('playerKills')" id="stat-tab-playerKills" class="stat-tab px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all cursor-pointer">
+                        ⚔️ Player Kills
                     </button>
                     <button onclick="setStatsCategory('blocksMined')" id="stat-tab-blocksMined" class="stat-tab px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all cursor-pointer">
                         ⛏️ Blocks Mined
@@ -480,7 +480,7 @@
                                 <th class="py-4 px-5">Player</th>
                                 <th class="py-4 px-5 text-right" id="col-primary-header">Playtime</th>
                                 <th class="py-4 px-5 text-right hidden sm:table-cell">Deaths</th>
-                                <th class="py-4 px-5 text-right hidden md:table-cell">Mob Kills</th>
+                                <th class="py-4 px-5 text-right hidden md:table-cell">Player Kills</th>
                                 <th class="py-4 px-5 text-right hidden lg:table-cell">Blocks Mined</th>
                                 <th class="py-4 px-5 text-right">Status</th>
                             </tr>
@@ -690,7 +690,7 @@
         const categoryLabels = {
             playtime: 'Playtime',
             deaths: 'Deaths',
-            mobKills: 'Mob Kills',
+            playerKills: 'Player Kills',
             blocksMined: 'Blocks Mined'
         };
 
@@ -788,7 +788,7 @@
                         </td>
                         <td class="py-3.5 px-5 text-right font-mono font-bold text-emerald-400">${primaryVal}</td>
                         <td class="py-3.5 px-5 text-right font-mono text-slate-300 hidden sm:table-cell">${p.deaths.toLocaleString('en-US')}</td>
-                        <td class="py-3.5 px-5 text-right font-mono text-slate-300 hidden md:table-cell">${p.mobKills.toLocaleString('en-US')}</td>
+                        <td class="py-3.5 px-5 text-right font-mono text-slate-300 hidden md:table-cell">${p.playerKills.toLocaleString('en-US')}</td>
                         <td class="py-3.5 px-5 text-right font-mono text-slate-300 hidden lg:table-cell">${p.blocksMined.toLocaleString('en-US')}</td>
                         <td class="py-3.5 px-5 text-right">${statusBadge}</td>
                     </tr>
