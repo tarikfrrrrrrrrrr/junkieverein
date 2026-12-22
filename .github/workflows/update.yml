@@ -1,0 +1,52 @@
+name: Update stats
+on:
+  schedule:
+    - cron: "17 * * * *"   # once an hour
+  workflow_dispatch:        # "Run workflow" button
+  push:
+    branches: [main]
+ 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+ 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+ 
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+ 
+      - name: Get stats from the server
+        env:
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          lftp --env-password -u "$SFTP_USER" sftp://mc05.space-node.net:2022 \
+            -e "set sftp:auto-confirm yes; set net:max-retries 2; set cmd:fail-exit yes; get usercache.json; mirror world/stats stats; bye"
+ 
+      - name: Build stats.json
+        run: python3 build_stats.py
+ 
+      - name: Collect the website files
+        run: |
+          mkdir site
+          cp index.html stats.json "Junkieverein 1.0.0.mrpack" site/
+ 
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+ 
+      - name: Publish the website
+        id: deploy
+        uses: actions/deploy-pages@v5
+ 
