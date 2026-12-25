@@ -78,8 +78,6 @@
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
                 <a href="#join" class="hover:text-white transition-colors">Beitreten</a>
                 <a href="#mods" class="hover:text-white transition-colors">Mods</a>
-                <a href="#stats" class="hover:text-white transition-colors">Statistiken</a>
-                <a href="#farms" class="hover:text-white transition-colors">Farm-Claims</a>
                 <a href="#rules" class="hover:text-white transition-colors">Serverregeln</a>
             </nav>
 
@@ -122,7 +120,7 @@
             <div class="max-w-xl mx-auto bg-surface-900/90 backdrop-blur-md p-2.5 rounded-2xl border border-white/10 shadow-2xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                 <div class="flex-1 flex items-center justify-between bg-surface-950 px-4 py-3 rounded-xl border border-white/5">
                     <div class="text-left">
-                        <span class="block text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Serveradresse (Java 1.21.1)</span>
+                        <span class="block text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Serveradresse (Java 26.4.1)</span>
                         <input 
                             id="server-ip-input" 
                             type="text" 
@@ -154,7 +152,7 @@
                 </div>
                 <div class="bg-surface-900/60 border border-white/5 rounded-2xl p-4">
                     <p class="text-xs text-slate-500 font-medium">Mod Loader</p>
-                    <p class="text-sm font-bold text-amber-400 mt-0.5">Fabric 1.21.1</p>
+                    <p class="text-sm font-bold text-amber-400 mt-0.5">Fabric 26.4.1</p>
                 </div>
                 <div class="bg-surface-900/60 border border-white/5 rounded-2xl p-4">
                     <p class="text-xs text-slate-500 font-medium">Whitelist</p>
@@ -189,7 +187,7 @@
                         Lade die <span class="text-slate-200 font-medium">Modrinth App</span> (oder den Prism Launcher) herunter und melde dich mit deinem Minecraft-Java-Konto an.
                     </p>
                     <div class="text-xs font-mono text-emerald-400/90 bg-emerald-500/5 border border-emerald-500/15 rounded-xl px-3 py-2">
-                        Benötigt Minecraft Java 1.21.1
+                        Benötigt Minecraft Java 26.4.1
                     </div>
                 </div>
 
@@ -229,294 +227,237 @@
     </section>
 
     <!-- Mod Showcase Section -->
-    <section id="mods" class="py-20 border-b border-white/5 bg-surface-900/30">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-10 gap-6">
-                <div>
-                    <span class="text-amber-400 font-mono text-xs uppercase tracking-widest font-bold">Version 1.0.0</span>
-                    <h2 class="text-3xl font-extrabold text-white mt-1">Das steckt im Modpack</h2>
-                </div>
+<section id="mods" class="py-20 border-b border-white/5 bg-surface-900/30">
+ <div class="max-w-6xl mx-auto px-4 sm:px-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-10 gap-6">
+   <div>
+    <span class="text-amber-400 font-mono text-xs uppercase tracking-widest font-bold">Version 1.0.0</span>
+    <h2 class="text-3xl font-extrabold text-white mt-1">Das steckt im Modpack</h2>
+   </div>
+   <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-surface-900 border border-white/10 self-start">
+    <button onclick="filterMods('all')" id="tab-all" class="mod-tab px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-surface-950 transition-all cursor-pointer">Alle Mods (42)</button>
+    <button onclick="filterMods('qol')" id="tab-qol" class="mod-tab px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all cursor-pointer">Spielweise</button>
+    <button onclick="filterMods('visual')" id="tab-visual" class="mod-tab px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all cursor-pointer">Grafik</button>
+    <button onclick="filterMods('perf')" id="tab-perf" class="mod-tab px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all cursor-pointer">Leistung</button>
+    <button onclick="filterMods('lib')" id="tab-lib" class="mod-tab px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all cursor-pointer">Bibliotheken</button>
+   </div>
+  </div>
+  <div id="mods-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Simple Voice Chat</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Sprich mit Spielern in deiner Nähe oder in Gruppen.</p>
+    </div>
+    <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">JEI</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Rezepte direkt im Spiel nachschlagen.</p>
+    </div>
+    <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Jade</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Zeigt Infos zum Block oder Mob, den du ansiehst.</p>
+    </div>
+    <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Xaero's Minimap</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Minikarte in der Ecke mit Wegpunkten.</p>
+    </div>
+    <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Xaero's World Map</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Vollbildkarte der erkundeten Gebiete.</p>
+    </div>
+    <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Xaero's Map Server Utils</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Serverseitige Ergänzung für Xaeros Karten.</p>
+    </div>
+    <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Litematica</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Baupläne in deiner Welt anzeigen.</p>
+    </div>
+    <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">AppleSkin</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Zeigt Nahrungs- und Sättigungswerte.</p>
+    </div>
+    <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Inventory HUD+</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Zeigt Inventar und Ausrüstung auf dem Bildschirm.</p>
+    </div>
+    <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Shulker Box Tooltip</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Vorschau vom Inhalt einer Shulkerkiste.</p>
+    </div>
+    <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Mouse Tweaks</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Items durch Ziehen schneller verschieben.</p>
+    </div>
+    <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Controlling</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Tastenbelegungen durchsuchen.</p>
+    </div>
+    <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Nether Portal Fix</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Portale bringen dich dorthin zurück, wo du herkamst.</p>
+    </div>
+    <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Player Death Corpses</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Nach dem Tod bleiben deine Items in einer Leiche.</p>
+    </div>
+    <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Legacy Freecam</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Freie Kamera, unabhängig von deiner Figur.</p>
+    </div>
+    <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">AntiXray</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Erschwert X-Ray auf dem Server.</p>
+    </div>
+    <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Mod Menu</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Mods ansehen und einstellen.</p>
+    </div>
+    <div data-category="visual" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Grafik</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Iris Shaders</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Shaderpacks verwenden.</p>
+    </div>
+    <div data-category="visual" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Grafik</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Distant Horizons</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Sehr große Sichtweite mit vereinfachter Ferne.</p>
+    </div>
+    <div data-category="visual" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Grafik</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">LambDynamicLights</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Gehaltene Lichtquellen leuchten beim Laufen.</p>
+    </div>
+    <div data-category="visual" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Grafik</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Full Brightness Toggle</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Volle Helligkeit per Taste.</p>
+    </div>
+    <div data-category="visual" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Grafik</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">3D Skin Layers</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Gibt äußeren Skin-Ebenen Tiefe.</p>
+    </div>
+    <div data-category="visual" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Grafik</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Chat Heads</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Spielerköpfe neben Chatnachrichten.</p>
+    </div>
+    <div data-category="visual" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Grafik</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Entity Texture Features</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Eigene Mob-Texturen aus Ressourcenpaketen.</p>
+    </div>
+    <div data-category="visual" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Grafik</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Entity Model Features</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Eigene Mob-Modelle aus Ressourcenpaketen.</p>
+    </div>
+    <div data-category="visual" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Grafik</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Zoomify</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Per Taste heranzoomen.</p>
+    </div>
+    <div data-category="perf" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Leistung</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Sodium</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Deutlich mehr FPS.</p>
+    </div>
+    <div data-category="perf" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Leistung</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">ImmediatelyFast</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Beschleunigt die Darstellung von Menüs und Objekten.</p>
+    </div>
+    <div data-category="perf" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Leistung</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">FerriteCore</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Braucht weniger Arbeitsspeicher.</p>
+    </div>
+    <div data-category="perf" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Leistung</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Entity Culling</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Zeichnet nicht, was du nicht siehst.</p>
+    </div>
+    <div data-category="perf" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-emerald-300">Leistung</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Dynamic FPS</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Schont den PC, wenn das Spiel im Hintergrund läuft.</p>
+    </div>
+    <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Fabric API</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
+    </div>
+    <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Fabric Language Kotlin</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
+    </div>
+    <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Cloth Config</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
+    </div>
+    <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">YetAnotherConfigLib</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
+    </div>
+    <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Balm</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
+    </div>
+    <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">MaLiLib</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
+    </div>
+    <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Mezz Config</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
+    </div>
+    <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Searchables</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
+    </div>
+    <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Text Placeholder API</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
+    </div>
+    <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">Collective</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
+    </div>
+    <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
+      <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
+      <h3 class="text-base font-bold text-white mt-1 mb-1">GeckoLib</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
+    </div>
+  </div>
+ </div>
+</section>
 
-                <!-- Interactive Filter Tabs -->
-                <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-surface-900 border border-white/10 self-start">
-                    <button onclick="filterMods('all')" id="tab-all" class="mod-tab px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-surface-950 transition-all cursor-pointer">
-                        Alle Mods (33)
-                    </button>
-                    <button onclick="filterMods('qol')" id="tab-qol" class="mod-tab px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all cursor-pointer">Spielweise</button>
-                    <button onclick="filterMods('visual')" id="tab-visual" class="mod-tab px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all cursor-pointer">Grafik</button>
-                    <button onclick="filterMods('perf')" id="tab-perf" class="mod-tab px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all cursor-pointer">Leistung</button>
-                    <button onclick="filterMods('lib')" id="tab-lib" class="mod-tab px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all cursor-pointer">Bibliotheken</button>
-                </div>
-            </div>
 
-            <!-- Mod Cards Grid -->
-            <div id="mods-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Simple Voice Chat</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Sprich mit Spielern in deiner Nähe oder in Gruppen.</p>
-                </div>
-                <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">JEI</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Rezepte direkt im Spiel nachschlagen.</p>
-                </div>
-                <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Xaero's Minimap</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Minikarte in der Ecke mit Wegpunkten.</p>
-                </div>
-                <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Xaero's World Map</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Vollbildkarte der erkundeten Gebiete.</p>
-                </div>
-                <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Litematica</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Baupläne in deiner Welt anzeigen.</p>
-                </div>
-                <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">AppleSkin</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Zeigt Nahrungs- und Sättigungswerte.</p>
-                </div>
-                <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Shulker Box Tooltip</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Vorschau vom Inhalt einer Shulkerkiste.</p>
-                </div>
-                <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Mouse Tweaks</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Items durch Ziehen schneller verschieben.</p>
-                </div>
-                <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Controlling</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Tastenbelegungen durchsuchen.</p>
-                </div>
-                <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Better Advancements</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Ein größeres Fortschritte-Menü.</p>
-                </div>
-                <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Nether Portal Fix</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Portale bringen dich dorthin zurück, wo du herkamst.</p>
-                </div>
-                <div data-category="qol" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Spielweise</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Mod Menu</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Mods ansehen und einstellen.</p>
-                </div>
-                <div data-category="visual" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Grafik</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Iris Shaders</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Shaderpacks verwenden.</p>
-                </div>
-                <div data-category="visual" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Grafik</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Euphoria Patcher</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Zusatzeffekte für Complementary-Shader.</p>
-                </div>
-                <div data-category="visual" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Grafik</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Continuity</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Verbundene Texturen, z. B. nahtloses Glas.</p>
-                </div>
-                <div data-category="visual" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Grafik</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">3D Skin Layers</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Gibt äußeren Skin-Ebenen Tiefe.</p>
-                </div>
-                <div data-category="visual" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Grafik</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Chat Heads</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Spielerköpfe neben Chatnachrichten.</p>
-                </div>
-                <div data-category="visual" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Grafik</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Entity Texture Features</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Eigene Mob-Texturen aus Ressourcenpaketen.</p>
-                </div>
-                <div data-category="visual" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Grafik</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Entity Model Features</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Eigene Mob-Modelle aus Ressourcenpaketen.</p>
-                </div>
-                <div data-category="visual" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Grafik</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Zoomify</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Per Taste heranzoomen.</p>
-                </div>
-                <div data-category="perf" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Leistung</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Sodium</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Deutlich mehr FPS.</p>
-                </div>
-                <div data-category="perf" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Leistung</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">FerriteCore</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Braucht weniger Arbeitsspeicher.</p>
-                </div>
-                <div data-category="perf" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Leistung</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Entity Culling</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Zeichnet nicht, was du nicht siehst.</p>
-                </div>
-                <div data-category="perf" class="mod-card bg-surface-900 border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 transition-colors">
-                    <span class="text-[11px] font-bold text-emerald-300">Leistung</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Dynamic FPS</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Schont den PC, wenn das Spiel im Hintergrund läuft.</p>
-                </div>
-                <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 rounded-2xl p-5">
-                    <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Fabric API</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
-                </div>
-                <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 rounded-2xl p-5">
-                    <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Fabric Language Kotlin</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
-                </div>
-                <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 rounded-2xl p-5">
-                    <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Cloth Config</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
-                </div>
-                <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 rounded-2xl p-5">
-                    <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">YetAnotherConfigLib</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
-                </div>
-                <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 rounded-2xl p-5">
-                    <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Balm</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
-                </div>
-                <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 rounded-2xl p-5">
-                    <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">MaLiLib</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
-                </div>
-                <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 rounded-2xl p-5">
-                    <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Mezz Config</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
-                </div>
-                <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 rounded-2xl p-5">
-                    <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Searchables</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
-                </div>
-                <div data-category="lib" class="mod-card bg-surface-900 border border-white/5 rounded-2xl p-5">
-                    <span class="text-[11px] font-bold text-slate-400">Bibliothek</span>
-                    <h3 class="text-base font-bold text-white mt-1 mb-1">Text Placeholder API</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Wird von anderen Mods benötigt.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Spielerstatistiken & Rangliste Section -->
-    <section id="stats" class="py-20 border-b border-white/5">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <!-- Section Header -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-                <div>
-                    <span class="text-emerald-400 font-mono text-xs uppercase tracking-widest font-bold">Kein Chaos im Spiel</span>
-                    <h2 class="text-3xl font-extrabold text-white mt-1">Spielerstatistiken & Rangliste</h2>
-                    <p class="text-slate-400 text-sm mt-2 max-w-2xl">
-                        Alle Statistiken stehen hier auf der Website, damit dein Minecraft-Bildschirm frei bleibt. Die Zahlen stammen aus den Statistikdateien des Servers.
-                    </p>
-                </div>
-                <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-900 border border-white/10 text-xs text-slate-400 self-start md:self-auto">
-                    <span id="stats-updated">Statistiken werden geladen …</span>
-                </div>
-            </div>
-
-            <!-- Controls Bar: Filter Tabs + Search Input -->
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-                <!-- Category Tabs -->
-                <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-surface-900 border border-white/10 gap-1">
-                    <button onclick="setStatsCategory('playtime')" id="stat-tab-playtime" class="stat-tab px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-surface-950 transition-all cursor-pointer">
-                        ⏱️ Spielzeit
-                    </button>
-                    <button onclick="setStatsCategory('deaths')" id="stat-tab-deaths" class="stat-tab px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all cursor-pointer">
-                        💀 Tode
-                    </button>
-                    <button onclick="setStatsCategory('playerKills')" id="stat-tab-playerKills" class="stat-tab px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all cursor-pointer">
-                        ⚔️ Spieler-Kills
-                    </button>
-                    <button onclick="setStatsCategory('blocksMined')" id="stat-tab-blocksMined" class="stat-tab px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all cursor-pointer">
-                        ⛏️ Abgebaute Blöcke
-                    </button>
-                </div>
-
-                <!-- Search Input -->
-                <div class="relative w-full lg:w-72">
-                    <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                    </svg>
-                    <input 
-                        id="stats-search" 
-                        type="text" 
-                        placeholder="Spielername suchen …" 
-                        oninput="renderLeaderboard()"
-                        class="w-full bg-surface-900 border border-white/10 focus:border-emerald-500/50 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors"
-                    />
-                </div>
-            </div>
-
-            <!-- Leaderboard Table Card -->
-            <div class="bg-surface-900 border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="border-b border-white/10 bg-surface-950/60 text-[11px] uppercase tracking-wider font-semibold text-slate-400">
-                                <th class="py-4 px-5 w-20">Rang</th>
-                                <th class="py-4 px-5">Spieler</th>
-                                <th class="py-4 px-5 text-right" id="col-primary-header">Spielzeit</th>
-                                <th class="py-4 px-5 text-right hidden sm:table-cell">Tode</th>
-                                <th class="py-4 px-5 text-right hidden md:table-cell">Spieler-Kills</th>
-                                <th class="py-4 px-5 text-right hidden lg:table-cell">Abgebaute Blöcke</th>
-                                <th class="py-4 px-5 text-right">Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="leaderboard-body" class="divide-y divide-white/5 text-sm">
-                            <!-- Populated dynamically via JS -->
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- Empty State (shown if search has no matches) -->
-                <div id="leaderboard-empty" class="hidden py-12 px-6 text-center">
-                    <p class="text-slate-400 text-sm">Noch keine Spieler vorhanden.</p>
-                </div>
-
-                <!-- Subtle Footer Info Note -->
-                <div class="px-5 py-3.5 bg-surface-950/40 border-t border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
-                    <span>Klicke oben auf einen Tab, um die Rangliste neu zu sortieren.</span>
-                    <span class="font-mono text-slate-400">Online-Status wird jede Minute aktualisiert</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="farms" class="py-20 border-b border-white/5">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6">
-            <h2 class="text-3xl font-extrabold text-white mb-2 text-center">Farm-Claims</h2>
-            <p class="text-slate-400 text-sm mb-8 text-center">Wer hat welche Farm? Schau hier nach, bevor du baust.</p>
-            <div class="bg-surface-900 border border-white/10 rounded-2xl overflow-x-auto">
-                <table class="w-full text-left text-sm">
-                    <thead class="text-slate-400 bg-surface-950/60"><tr><th class="py-3 px-5">Farm</th><th class="py-3 px-5">Spieler</th><th class="py-3 px-5">Ort</th></tr></thead>
-                    <tbody id="claims-body" class="divide-y divide-white/5"></tbody>
-                </table>
-            </div>
-        </div>
-    </section>
 
     <!-- Server Rules Section -->
     <section id="rules" class="py-20 border-b border-white/5">
@@ -547,20 +488,6 @@
                     <button onclick="toggleRule(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-surface-800/50 transition-colors cursor-pointer">
                         <div class="flex items-center gap-3.5">
                             <span class="text-emerald-400 font-mono font-bold text-sm">02.</span>
-                            <span class="font-bold text-white text-sm sm:text-base">Farmen vorher claimen</span>
-                        </div>
-                        <svg class="w-5 h-5 text-slate-400 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                    </button>
-                    <div class="hidden px-6 pb-4 pt-1 text-sm text-slate-400 border-t border-white/5">
-                        Bevor du eine Farm baust, claime sie bei einem Admin und warte auf sein Okay. Ist eine Farm schon vergeben, darf sie kein anderer bauen. Große Farmen brauchen einen Ein/Aus-Hebel, damit der Server nicht laggt.
-                    </div>
-                </div>
-
-                <!-- Rule 3 -->
-                <div class="bg-surface-900 border border-white/5 rounded-2xl overflow-hidden">
-                    <button onclick="toggleRule(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-surface-800/50 transition-colors cursor-pointer">
-                        <div class="flex items-center gap-3.5">
-                            <span class="text-emerald-400 font-mono font-bold text-sm">03.</span>
                             <span class="font-bold text-white text-sm sm:text-base">Nur die Mods aus unserem Modpack</span>
                         </div>
                         <svg class="w-5 h-5 text-slate-400 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
@@ -570,11 +497,11 @@
                     </div>
                 </div>
 
-                <!-- Rule 4 -->
+                <!-- Rule 3 -->
                 <div class="bg-surface-900 border border-white/5 rounded-2xl overflow-hidden">
                     <button onclick="toggleRule(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-surface-800/50 transition-colors cursor-pointer">
                         <div class="flex items-center gap-3.5">
-                            <span class="text-emerald-400 font-mono font-bold text-sm">04.</span>
+                            <span class="text-emerald-400 font-mono font-bold text-sm">03.</span>
                             <span class="font-bold text-white text-sm sm:text-base">Abstand zum Spawn und zu anderen Basen</span>
                         </div>
                         <svg class="w-5 h-5 text-slate-400 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
@@ -659,122 +586,6 @@
             icon.classList.toggle('rotate-180');
         }
 
-        let playersData = [];
-        let onlineNames = new Set();
-        const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-
-        let currentStatCategory = 'playtime';
-
-        const categoryLabels = {
-            playtime: 'Spielzeit',
-            deaths: 'Tode',
-            playerKills: 'Spieler-Kills',
-            blocksMined: 'Abgebaute Blöcke'
-        };
-
-        // Generate a crisp inline SVG Minecraft-style player head avatar
-        function getMinecraftHeadSVG(color, accent, seed) {
-            const eyeColor = '#0f172a';
-            const hairOpacity = seed % 2 === 0 ? '0.9' : '0.75';
-            return `
-                <svg class="w-9 h-9 rounded-lg shadow-md border border-white/10 shrink-0" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-                    <rect width="16" height="16" fill="${color}" />
-                    <rect x="0" y="0" width="16" height="4" fill="${accent}" fill-opacity="${hairOpacity}" />
-                    <rect x="0" y="4" width="2" height="2" fill="${accent}" fill-opacity="${hairOpacity}" />
-                    <rect x="14" y="4" width="2" height="2" fill="${accent}" fill-opacity="${hairOpacity}" />
-                    <rect x="3" y="7" width="3" height="2" fill="#f8fafc" />
-                    <rect x="10" y="7" width="3" height="2" fill="#f8fafc" />
-                    <rect x="4" y="7" width="2" height="2" fill="${eyeColor}" />
-                    <rect x="10" y="7" width="2" height="2" fill="${eyeColor}" />
-                    <rect x="6" y="11" width="4" height="2" fill="${accent}" fill-opacity="0.65" />
-                </svg>
-            `;
-        }
-
-        function formatStatValue(category, value) {
-            if (category === 'playtime') return value.toFixed(1).replace('.', ',') + ' Std.';
-            return value.toLocaleString('de-DE');
-        }
-
-        function getRankBadge(rank) {
-            if (rank === 1) {
-                return '<span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-mono font-extrabold text-xs shadow-sm">#1</span>';
-            }
-            if (rank === 2) {
-                return '<span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-300/20 border border-slate-300/40 text-slate-200 font-mono font-bold text-xs">#2</span>';
-            }
-            if (rank === 3) {
-                return '<span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-orange-500/20 border border-orange-400/40 text-orange-300 font-mono font-bold text-xs">#3</span>';
-            }
-            return `<span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-surface-800 border border-white/5 text-slate-400 font-mono font-semibold text-xs">#${rank}</span>`;
-        }
-
-        function setStatsCategory(category) {
-            currentStatCategory = category;
-
-            // Update active tab styling
-            document.querySelectorAll('.stat-tab').forEach(tab => {
-                tab.classList.remove('bg-emerald-500', 'text-surface-950');
-                tab.classList.add('text-slate-400');
-            });
-            const activeTab = document.getElementById('stat-tab-' + category);
-            activeTab.classList.remove('text-slate-400');
-            activeTab.classList.add('bg-emerald-500', 'text-surface-950');
-
-            // Update primary column header
-            document.getElementById('col-primary-header').textContent = categoryLabels[category];
-
-            renderLeaderboard();
-        }
-
-        function renderLeaderboard() {
-            const tbody = document.getElementById('leaderboard-body');
-            const emptyState = document.getElementById('leaderboard-empty');
-            const searchQuery = (document.getElementById('stats-search').value || '').trim().toLowerCase();
-
-            // Sort all players descending by the active stat category
-            const sorted = [...playersData]
-                .sort((a, b) => b[currentStatCategory] - a[currentStatCategory])
-                .map((player, index) => ({ ...player, rank: index + 1 }));
-
-            // Filter by search query while preserving actual rank
-            const filtered = sorted.filter(p => p.name.toLowerCase().includes(searchQuery));
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            tbody.innerHTML = filtered.map((p, idx) => {
-                const primaryVal = formatStatValue(currentStatCategory, p[currentStatCategory]);
-                const statusBadge = onlineNames.has(p.name)
-                    ? '<span class="text-emerald-400 text-xs font-medium">Online</span>'
-                    : '<span class="text-xs text-slate-500">Offline</span>';
-
-                const rowHighlight = p.rank <= 3 ? 'bg-white/[0.015]' : '';
-
-                return `
-                    <tr class="hover:bg-surface-800/60 transition-colors ${rowHighlight}">
-                        <td class="py-3.5 px-5">${getRankBadge(p.rank)}</td>
-                        <td class="py-3.5 px-5">
-                            <div class="flex items-center gap-3">
-                                ${getMinecraftHeadSVG(`hsl(${hue(p.name)},65%,50%)`, `hsl(${hue(p.name)},65%,22%)`, idx)}
-                                <span class="font-bold text-white">${esc(p.name)}</span>
-                            </div>
-                        </td>
-                        <td class="py-3.5 px-5 text-right font-mono font-bold text-emerald-400">${primaryVal}</td>
-                        <td class="py-3.5 px-5 text-right font-mono text-slate-300 hidden sm:table-cell">${p.deaths.toLocaleString('de-DE')}</td>
-                        <td class="py-3.5 px-5 text-right font-mono text-slate-300 hidden md:table-cell">${p.playerKills.toLocaleString('de-DE')}</td>
-                        <td class="py-3.5 px-5 text-right font-mono text-slate-300 hidden lg:table-cell">${p.blocksMined.toLocaleString('de-DE')}</td>
-                        <td class="py-3.5 px-5 text-right">${statusBadge}</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        const hue = n => [...n].reduce((a, c) => a + c.charCodeAt(0) * 37, 0) % 360;
         const el = id => document.getElementById(id);
 
         async function loadStatus() {
@@ -783,49 +594,18 @@
                 if (!r.ok) throw new Error(r.status);
                 const d = await r.json();
                 const names = (d.players?.list || []).map(p => p.name_clean);
-                onlineNames = new Set(names);
                 el('status-text').textContent = d.online ? 'Online' : 'Offline';
                 el('player-count').textContent = d.online ? d.players.online : 0;
                 if (d.players?.max) el('player-max').textContent = d.players.max;
                 el('online-names').textContent = names.length ? 'Spielt gerade: ' + names.join(', ') : '';
             } catch (e) {
-                onlineNames = new Set();
                 el('status-text').textContent = 'Status nicht verfügbar';
                 el('player-count').textContent = '–';
                 el('online-names').textContent = '';
             }
-            renderLeaderboard();
         }
 
-        async function loadStats() {
-            try {
-                const r = await fetch('./stats.json', { cache: 'no-store' });
-                if (!r.ok) throw new Error(r.status);
-                const d = await r.json();
-                playersData = d.players;
-                el('stats-updated').textContent = 'Aktualisiert: ' + new Date(d.updated).toLocaleString('de-DE');
-            } catch (e) {
-                el('stats-updated').textContent = 'Noch keine Statistiken';
-            }
-            renderLeaderboard();
-        }
 
-        // FARM-CLAIMS: pro Farm eine Zeile zwischen [ und ] einfügen
-        const CLAIMS = [ { farm: "Eisenfarm", spieler: "Elvedin3105", ort: "Unbekannt" },
-                         { farm: "Gunpowderfarm", spieler: "7Andrei7", ort: "Unbekannt" },
-                         { farm: "Honigfarm", spieler: "Ahmadfr", ort: "Unbekannt" },
-                         { farm: "Endermanfarm", spieler: "NoirX1", ort: "Unbekannt" },
-                         
-        ];
-
-        function loadClaims() {
-            el('claims-body').innerHTML = CLAIMS.length
-                ? CLAIMS.map(c => '<tr>' + [c.farm, c.spieler, c.ort || '–'].map(v => '<td class="py-3 px-5">' + esc(v) + '</td>').join('') + '</tr>').join('')
-                : '<tr><td colspan="3" class="py-6 px-5 text-center text-slate-400">Noch keine Farmen geclaimt.</td></tr>';
-        }
-
-        loadClaims();
-        loadStats();
         loadStatus();
         setInterval(loadStatus, 60000);
     </script>
